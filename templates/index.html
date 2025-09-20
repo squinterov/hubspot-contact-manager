@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubSpot Contact Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 HubSpot Contact Manager</h1>
+        <p class="subtitle">FastAPI + ngrok Integration</p>
+        
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST" action="/create_contact">
+            <div class="form-group">
+                <label for="firstname">First Name:</label>
+                <input type="text" id="firstname" name="firstname" value="{{ firstname or '' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="lastname">Last Name:</label>
+                <input type="text" id="lastname" name="lastname" value="{{ lastname or '' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="{{ email or '' }}" required>
+            </div>
+            
+            <button type="submit">Create Contact</button>
+        </form>
+        
+        <div class="api-links">
+            <p><a href="/docs" target="_blank">📚 API Documentation</a></p>
+            <p><a href="/webhook/test" target="_blank">🔗 Test Webhook</a></p>
+            <p><a href="/contacts">👥 View All Contacts</a></p>
+        </div>
+    </div>
+</body>
+</html>

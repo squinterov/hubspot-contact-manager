@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Contact Created</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Contact Created Successfully!</h1>
+        
+        <div class="success-info">
+            <p><strong>Name:</strong> {{ firstname }} {{ lastname }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Created via:</strong> FastAPI + HubSpot API</p>
+        </div>
+        
+        <a href="/" class="btn">Create Another Contact</a>
+        
+        <div class="api-links">
+            <p><a href="/docs" target="_blank">📚 API Documentation</a></p>
+            <p><a href="/contacts">👥 View All Contacts</a></p>
+        </div>
+    </div>
+</body>
+</html>
